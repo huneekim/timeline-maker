@@ -1,310 +1,251 @@
 <!doctype html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HUNEE Pair Frame: Character Timeline Maker</title>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>HUNEE Pair Frame: Character Timeline Maker</title>
 
-    <link rel="stylesheet" href="./coloris_min.css" />
-    <link rel="stylesheet" href="./style.css" />
-  </head>
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-  <body>
-    <aside class="sidebar">
-      <header class="sidebar__header">
-        <button type="button" class="btn btn--save" id="js-save-btn">
-          현재 상태 저장
-        </button>
-        <button type="button" class="btn btn--capture" id="js-capture-btn">
-          이미지로 저장
-        </button>
-        <button type="button" class="btn btn--reset" id="js-reset-btn">
-          초기화
-        </button>
-      </header>
+	<link rel="stylesheet" href="coloris.css" />
+	<link rel="stylesheet" href="style.css" />
+</head>
 
-      <header class="sidebar__header">
-        <div class="sidebar__export-row">
-          <button type="button" class="btn btn--gray" id="js-export-json-btn">
-            설정(json) 내보내기
-          </button>
-          <button type="button" class="btn btn--gray" id="js-import-json-btn">
-            설정(json) 불러오기
-          </button>
-        </div>
-        <input
-          type="file"
-          id="js-import-json-input"
-          accept=".json,application/json"
-          hidden
-        />
-      </header>
+<body>
+	<aside class="sidebar" aria-label="편집">
+		<nav class="sidebar__tabs">
+			<button class="tabBtn active" type="button" data-tab="base">기본</button>
+			<button class="tabBtn" type="button" data-tab="profileA">프로필A</button>
+			<button class="tabBtn" type="button" data-tab="profileB">프로필B</button>
+			<button class="tabBtn" type="button" data-tab="timeline">타임라인</button>
+			<button class="tabBtn" type="button" data-tab="font">꾸미기</button>
+			<button class="themeBtn" id="themeBtn" type="button" aria-pressed="false" aria-label="밝은 테마 전환"
+				title="밝은 테마 전환"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z" fill="currentColor" />
+				</svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="12" r="4.2" fill="currentColor" />
+					<path
+						d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"
+						stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />
+				</svg></button>
+		</nav>
+		<div class="sidebar__main">
+			<div class="sidebar__panels">
+				<section class="tab-panel active" id="panel-base" aria-label="기본 설정">
+					<h2>가로폭</h2>
+					<div class="fsRow"><input type="number" id="fCanvasW" min="360" max="1600" step="10" value="720" /><span
+							class="fsVal">px</span></div>
 
-      <div class="sidebar__body">
-        <nav class="sidebar__tabs" aria-label="설정 탭">
-          <button
-            type="button"
-            class="sidebar__tab is-active"
-            data-tab="font"
-            aria-current="true"
-            onclick="switchTab('font')"
-          >
-            글꼴
-          </button>
-          <button
-            type="button"
-            class="sidebar__tab"
-            data-tab="profile"
-            onclick="switchTab('profile')"
-          >
-            프로필
-          </button>
-          <button
-            type="button"
-            class="sidebar__tab"
-            data-tab="timeline"
-            onclick="switchTab('timeline')"
-          >
-            타임라인
-          </button>
-        </nav>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fBgOn" /><span class="switch-slider"></span></span>배경 그라데이션 (세로)</label></h2>
+					<div class="color-pair">
+					<div class="color-row">
+						<span class="field-label">위</span>
+						<input type="text" id="fBgTop" class="colorInput coloris-input" value="#1c1c1c" aria-label="그라데이션 위 색상" />
+					</div>
+					<div class="color-row" id="rowBgBottom" hidden>
+						<span class="field-label">아래</span>
+						<input type="text" id="fBgBottom" class="colorInput coloris-input" value="#3a3a3a"
+							aria-label="그라데이션 아래 색상" />
+					</div>
+					</div>
 
-        <div class="sidebar__panels">
-          <section
-            class="sidebar__panel is-active"
-            id="panel-font"
-            aria-label="글꼴 설정"
-          >
-            <h2 class="sidebar__label">전체</h2>
-            <select class="form-select" id="js-global-font-select">
-              <option
-                value="'PyeojinGothic', 'Pretendard', 'Noto Sans KR', sans-serif"
-              >
-                Sans-serif
-              </option>
-              <option value="'Noto Serif KR' , serif">Serif</option>
-              <option
-                value="'JetBrains Mono', 'Fira Code', 'D2Coding', monospace"
-              >
-                Monospace
-              </option>
-            </select>
+					<h2>상단 사진</h2>
+					<div class="ep-img">
+						<label class="imgBtn"><span class="imgBtn__t">이미지 추가</span><input type="file" accept="image/*"
+								id="fTopPhoto" /></label>
+						<button type="button" class="imgDel" id="fTopPhotoDel" hidden>삭제</button>
+					</div>
 
-            <h2 class="sidebar__label">프로필 이름</h2>
-            <select class="form-select" id="js-name-font-select">
-              <option
-                value="'PyeojinGothic', 'Pretendard', 'Noto Sans KR', sans-serif"
-              >
-                Sans-serif
-              </option>
-              <option value="'Noto Serif KR' , serif">Serif</option>
-              <option value="'Arvo', 'Hahmlet', serif" selected>
-                Slab-serif
-              </option>
-              <option value="'UnifrakturMaguntia', cursive">
-                Blackletter
-              </option>
-            </select>
+					<h2>제목</h2>
+					<input type="text" class="sidebar__input" id="fTitleText" placeholder="제목" />
+					<h2>부제목</h2>
+					<input type="text" class="sidebar__input" id="fSubtitleText" placeholder="부제목" />
+				</section>
 
-            <h2 class="sidebar__label">타임라인 날짜</h2>
-            <select class="form-select" id="js-date-font-select">
-              <option
-                value="'PyeojinGothic', 'Pretendard', 'Noto Sans KR', sans-serif"
-              >
-                Sans-serif
-              </option>
-              <option value="'Noto Serif KR' , serif">Serif</option>
-              <option
-                value="'JetBrains Mono', 'Fira Code', 'D2Coding', monospace"
-              >
-                Monospace
-              </option>
-            </select>
-          </section>
+				<section class="tab-panel" id="panel-font" aria-label="글꼴 설정">
+					<div id="fontControls"></div>
+				</section>
 
-          <section
-            class="sidebar__panel"
-            id="panel-profile"
-            aria-label="프로필 설정"
-          >
-            <h2 class="sidebar__label">색상</h2>
-            <div class="color-picker">
-              <span class="color-picker__label">캐릭터 A</span>
-              <input
-                type="text"
-                id="js-color-a"
-                class="color-picker__input coloris-input"
-                value="#2b6e5e"
-                aria-label="캐릭터 A 색상"
-              />
-            </div>
-            <div class="color-picker">
-              <span class="color-picker__label">캐릭터 B</span>
-              <input
-                type="text"
-                id="js-color-b"
-                class="color-picker__input coloris-input"
-                value="#a8482b"
-                aria-label="캐릭터 B 색상"
-              />
-            </div>
+				<section class="tab-panel" id="panel-profileA" aria-label="프로필 A 설정">
+					<h2>색상</h2>
+					<div class="color-row">
+						<span class="field-label">캐릭터 A</span>
+						<input type="text" id="fColorA" class="colorInput coloris-input" value="#2b6e5e" aria-label="캐릭터 A 색상" />
+					</div>
 
-            <h2 class="sidebar__label">표시 항목</h2>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-photo" checked />
-              사진
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-name" checked />
-              이름
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-stats" checked />
-              키 · 몸무게
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-agebday" checked />
-              나이 / 생일
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-birthinfo" checked />
-              별자리·탄생석·탄생화·탄생목
-            </label>
-            <label class="checkbox-row">
-              <input type="checkbox" id="js-visibility-keywords" checked />
-              키워드
-            </label>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisPhoto" data-vis="photo" checked /><span
+									class="switch-slider"></span></span>사진</label></h2>
+					<div class="ep-img">
+						<label class="imgBtn"><span class="imgBtn__t">이미지 추가</span><input type="file" accept="image/*"
+								class="sidePhotoInput" data-pside="a" /></label>
+						<button type="button" class="imgDel" data-photo-remove="a" hidden>삭제</button>
+					</div>
 
-            <h2 class="sidebar__label">키워드 추가</h2>
-            <button
-              type="button"
-              class="add-btn add-btn--a"
-              id="js-add-keyword-a-btn"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              캐릭터 A 키워드 추가
-            </button>
-            <button
-              type="button"
-              class="add-btn add-btn--b"
-              id="js-add-keyword-b-btn"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              캐릭터 B 키워드 추가
-            </button>
-          </section>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisName" data-vis="name" checked /><span class="switch-slider"></span></span>이름</label></h2>
+					<span class="field-label">이름</span>
+					<input type="text" class="sidebar__input" data-pside="a" data-pfield="name" placeholder="이름" />
+					<span class="field-label">다른 표기</span>
+					<input type="text" class="sidebar__input" data-pside="a" data-pfield="altName" placeholder="예: 영문명" />
 
-          <section
-            class="sidebar__panel"
-            id="panel-timeline"
-            aria-label="타임라인 설정"
-          >
-            <h2 class="sidebar__label">줄 모양</h2>
-            <select class="form-select" id="js-line-style-select">
-              <option value="solid">실선 ──────</option>
-              <option value="dotted">점선 ······</option>
-              <option value="dashed">파선 – – – –</option>
-              <option value="longdash">긴파선 ── ── ──</option>
-              <option value="dashdot">1점 쇄선 –·–·–·</option>
-              <option value="dashdotdot">2점 쇄선 –··–··–</option>
-            </select>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisStats" data-vis="stats" checked /><span class="switch-slider"></span></span>키 · 몸무게</label>
+					</h2>
+					<div class="two">
+						<div><input type="text" class="sidebar__input" data-pside="a" data-pfield="height" placeholder="키" /></div>
+						<div><input type="text" class="sidebar__input" data-pside="a" data-pfield="weight" placeholder="몸무게" />
+						</div>
+					</div>
 
-            <h2 class="sidebar__label">노드 모양</h2>
-            <select class="form-select" id="js-shape-select">
-              <option value="circle">● 원형</option>
-              <option value="square">■ 모서리가 둥근 사각형</option>
-              <option value="pentagon">⬟ 모서리가 둥근 오각형</option>
-              <option value="hexagon">⬢ 모서리가 둥근 육각형</option>
-              <option value="star">★ 별</option>
-              <option value="heart">♥ 하트</option>
-            </select>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisAgeBday" data-vis="agebday" checked /><span class="switch-slider"></span></span>나이 /
+							생일</label></h2>
+					<div class="two">
+						<div><input type="text" class="sidebar__input" data-pside="a" data-pfield="age" placeholder="나이" /></div>
+						<div><input type="text" class="sidebar__input" data-pside="a" data-pfield="birthday" placeholder="MM.DD" />
+						</div>
+					</div>
 
-            <h2 class="sidebar__label">노드 추가</h2>
-            <button
-              type="button"
-              class="add-btn add-btn--a"
-              data-add-event="a"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              캐릭터 A
-            </button>
-            <button
-              type="button"
-              class="add-btn add-btn--b"
-              data-add-event="b"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              캐릭터 B
-            </button>
-            <button
-              type="button"
-              class="add-btn add-btn--both"
-              data-add-event="both"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              캐릭터 A + B
-            </button>
-            <button
-              type="button"
-              class="add-btn add-btn--year"
-              id="js-add-year-btn"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              연도 구분선
-            </button>
-            <button
-              type="button"
-              class="add-btn add-btn--photo"
-              id="js-add-photo-btn"
-            >
-              <span class="add-btn__icon" aria-hidden="true"></span>
-              사진
-            </button>
-          </section>
-        </div>
-      </div>
-    </aside>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisBirthInfo" data-vis="birthinfo"
+								checked /><span class="switch-slider"></span></span>별자리·탄생석·탄생화·탄생목</label></h2>
+					<p class="visHint">생일(MM.DD)로 자동 표시됩니다.</p>
 
-    <main class="main">
-      <div class="wrap">
-        <section class="profiles" id="js-profiles" aria-label="캐릭터 프로필"></section>
-        <section class="timeline" id="js-timeline" aria-label="타임라인">
-          <div class="timeline__thread"></div>
-        </section>
-      </div>
-    </main>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" id="fVisKeywords" data-vis="keywords" checked /><span class="switch-slider"></span></span>키워드</label>
+					</h2>
+					<div data-kwlist="a"></div>
+					<div class="ep-img">
+						<button type="button" class="imgBtn" id="addKeywordABtn">키워드 추가</button>
+					</div>
+				</section>
 
-    <div class="modal" id="js-reset-modal" role="dialog" aria-modal="true" aria-labelledby="js-reset-modal-title">
-      <div class="modal__box">
-        <p class="modal__title" id="js-reset-modal-title">정말 초기화하시겠습니까?</p>
-        <p class="modal__desc">
-          모든 노드, 프로필, 색상, 글꼴 등 설정이 처음 상태로 되돌아가며
-          되돌릴 수 없습니다.
-        </p>
-        <div class="modal__actions">
-          <button
-            type="button"
-            class="modal__btn modal__btn--cancel"
-            id="js-reset-cancel-btn"
-          >
-            아니오
-          </button>
-          <button
-            type="button"
-            class="modal__btn modal__btn--confirm"
-            id="js-reset-confirm-btn"
-          >
-            예
-          </button>
-        </div>
-      </div>
-    </div>
+				<section class="tab-panel" id="panel-profileB" aria-label="프로필 B 설정">
+					<h2>색상</h2>
+					<div class="color-row">
+						<span class="field-label">캐릭터 B</span>
+						<input type="text" id="fColorB" class="colorInput coloris-input" value="#a8482b" aria-label="캐릭터 B 색상" />
+					</div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="./coloris_min.js"></script>
-    <script src="./script.js" defer></script>
-  </body>
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="photo" checked /><span class="switch-slider"></span></span>사진</label></h2>
+					<div class="ep-img">
+						<label class="imgBtn"><span class="imgBtn__t">이미지 추가</span><input type="file" accept="image/*"
+								class="sidePhotoInput" data-pside="b" /></label>
+						<button type="button" class="imgDel" data-photo-remove="b" hidden>삭제</button>
+					</div>
+
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="name" checked /><span class="switch-slider"></span></span>이름</label></h2>
+					<span class="field-label">이름</span>
+					<input type="text" class="sidebar__input" data-pside="b" data-pfield="name" placeholder="이름" />
+					<span class="field-label">다른 표기</span>
+					<input type="text" class="sidebar__input" data-pside="b" data-pfield="altName" placeholder="예: 영문명" />
+
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="stats" checked /><span class="switch-slider"></span></span>키 · 몸무게</label></h2>
+					<div class="two">
+						<div><input type="text" class="sidebar__input" data-pside="b" data-pfield="height" placeholder="키" /></div>
+						<div><input type="text" class="sidebar__input" data-pside="b" data-pfield="weight" placeholder="몸무게" />
+						</div>
+					</div>
+
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="agebday" checked /><span class="switch-slider"></span></span>나이 / 생일</label></h2>
+					<div class="two">
+						<div><input type="text" class="sidebar__input" data-pside="b" data-pfield="age" placeholder="나이" /></div>
+						<div><input type="text" class="sidebar__input" data-pside="b" data-pfield="birthday" placeholder="MM.DD" />
+						</div>
+					</div>
+
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="birthinfo" checked /><span class="switch-slider"></span></span>별자리·탄생석·탄생화·탄생목</label></h2>
+					<p class="visHint">생일(MM.DD)로 자동 표시됩니다.</p>
+
+					<h2 class="visHead"><label><span class="switch"><input type="checkbox" data-vis="keywords" checked /><span class="switch-slider"></span></span>키워드</label></h2>
+					<div data-kwlist="b"></div>
+					<div class="ep-img">
+						<button type="button" class="imgBtn" id="addKeywordBBtn">키워드 추가</button>
+					</div>
+				</section>
+
+				<section class="tab-panel" id="panel-timeline" aria-label="타임라인 설정">
+					<h2>줄 모양</h2>
+					<select class="sidebar__input" id="fLineStyle">
+						<option value="solid">실선 ──────</option>
+						<option value="dotted">점선 ······</option>
+						<option value="dashed">파선 – – – –</option>
+						<option value="longdash">긴파선 ── ── ──</option>
+						<option value="dashdot">1점 쇄선 –·–·–·</option>
+						<option value="dashdotdot">2점 쇄선 –··–··–</option>
+					</select>
+
+					<h2>이벤트 모양</h2>
+					<select class="sidebar__input" id="fShape">
+						<option value="circle">● 원형</option>
+						<option value="square">■ 모서리가 둥근 사각형</option>
+						<option value="pentagon">⬟ 모서리가 둥근 오각형</option>
+						<option value="hexagon">⬢ 모서리가 둥근 육각형</option>
+						<option value="star">★ 별</option>
+						<option value="heart">♥ 하트</option>
+					</select>
+
+					<h2>이벤트 추가</h2>
+					<div class="addGrid">
+						<div class="addRow add3">
+							<button type="button" class="imgBtn" data-add-event="a">A</button>
+							<button type="button" class="imgBtn" data-add-event="b">B</button>
+							<button type="button" class="imgBtn" data-add-event="both">A+B</button>
+						</div>
+						<div class="addRow add2">
+							<button type="button" class="imgBtn" id="addYearBtn">구분선</button>
+							<button type="button" class="imgBtn" id="addPhotoBtn">사진</button>
+						</div>
+					</div>
+
+					<h2>이벤트 편집</h2>
+					<div id="evList" class="evList"></div>
+					<div id="evForm"></div>
+
+				</section>
+			</div>
+			<div class="sidebar__foot">
+				<div class="two">
+					<div><button class="footBtn save" id="exportJsonBtn" type="button">파일 내보내기</button></div>
+					<div><button class="footBtn save" id="importJsonBtn" type="button">파일 불러오기</button></div>
+				</div>
+				<input type="file" id="importJsonInput" accept=".json,application/json" hidden />
+				<button class="footBtn save" id="saveBtn" type="button">현재 상태 저장</button>
+				<button class="footBtn captureBtn" id="captureBtn" type="button">이미지로 저장</button>
+			</div>
+		</div>
+	</aside>
+	<header class="sidebar__header appbar" id="appbar">
+		<h1 class="sidebar__title">페어 타임라인 생성기</h1><button class="sidebar__btn" id="resetBtn"
+			type="button">초기화</button><button class="sidebar__btn" id="closeBtn" type="button"
+			aria-label="사이드바 닫기">닫기</button>
+	</header>
+	<button class="editor-open" id="openBtn" type="button" hidden>편집</button>
+
+	<main class="main">
+		<div class="wrap" id="canvas">
+			<div class="canvas-photo is-empty" id="canvasPhoto"><img alt="" /></div>
+			<header class="titleblock">
+				<h2 class="titleblock__title" data-placeholder="제목" data-tfield="title"></h2>
+				<p class="titleblock__sub" data-placeholder="부제목" data-tfield="subtitle"></p>
+			</header>
+			<section class="profiles" id="js-profiles" aria-label="캐릭터 프로필"></section>
+			<section class="timeline" id="js-timeline" aria-label="타임라인">
+				<div class="timeline__thread timeline__thread--a"></div>
+				<div class="timeline__thread timeline__thread--b"></div>
+			</section>
+		</div>
+	</main>
+
+	<div class="modal-overlay" id="resetModalOverlay" role="dialog" aria-modal="true">
+		<div class="modal-box">
+			<p class="modal-title">정말 초기화하시겠습니까?</p>
+			<p class="modal-desc">모든 이벤트, 프로필, 색상, 글꼴 등 설정이 처음 상태로 되돌아가며 되돌릴 수 없습니다.</p>
+			<div class="modal-actions"><button class="modalBtn cancel" type="button" id="mNo">아니오</button><button
+					class="modalBtn confirm" type="button" id="mYes">예</button></div>
+		</div>
+	</div>
+
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+	<script src="coloris.js"></script>
+	<script src="script.js"></script>
+</body>
+
 </html>
